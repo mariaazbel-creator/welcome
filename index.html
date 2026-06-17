@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>It's good to meet you · Maria Azbel English</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --espresso:   #2A2520;
+  --terracotta: #C0523A;
+  --gold:       #AF915B;
+  --gold-light: #C9A96E;
+  --olive:      #4A7C6A;
+  --warm-grey:  #5A5048;
+  --mid-grey:   #3D3530;
+  --cream:      #F9F5F0;
+  --paper:      #FDFAF7;
+  --rule:       rgba(42,37,32,0.1);
+  --serif:      'Cormorant Garamond', Georgia, serif;
+  --sans:       'Lato', sans-serif;
+  --max:        680px;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--sans);
+  background: var(--paper);
+  color: var(--espresso);
+  font-size: 15px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+.inner {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+/* ── TOPBAR ──────────────────────────────────── */
+.topbar {
+  background: var(--espresso);
+  animation: fadeDown 0.6s ease both;
+}
+.topbar .inner {
+  padding-top: 14px;
+  padding-bottom: 14px;
+}
+.topbar-brand {
+  font-family: var(--serif);
+  font-size: 17px;
+  font-weight: 500;
+  color: var(--cream);
+  letter-spacing: 0.03em;
+}
+.topbar-brand em { color: var(--gold); font-style: italic; }
+
+/* ── HERO ────────────────────────────────────── */
+.hero {
+  background: var(--cream);
+  border-bottom: 1px solid var(--rule);
+  animation: fadeUp 0.7s 0.1s ease both;
+}
+.hero .inner {
+  padding-top: 64px;
+  padding-bottom: 56px;
+}
+.hero-kicker {
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 700;
+  margin-bottom: 22px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.hero-kicker::before {
+  content: '';
+  display: block;
+  width: 24px;
+  height: 1px;
+  background: var(--gold);
+  opacity: 0.7;
+}
+.hero h1 {
+  font-family: var(--serif);
+  font-size: clamp(46px, 6vw, 68px);
+  font-weight: 500;
+  line-height: 1.0;
+  color: var(--espresso);
+  margin-bottom: 20px;
+}
+.hero h1 em { color: var(--gold); font-style: italic; }
+.hero-sub {
+  font-size: 15px;
+  color: var(--mid-grey);
+  font-weight: 300;
+  line-height: 1.8;
+  max-width: 460px;
+}
+
+/* ── STEPS ───────────────────────────────────── */
+.steps {
+  padding: 56px 0 80px;
+}
+.steps .inner {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── STEP ────────────────────────────────────── */
+.step {
+  display: grid;
+  grid-template-columns: 52px 1fr;
+  gap: 0 24px;
+  padding-bottom: 44px;
+  animation: fadeUp 0.7s ease both;
+}
+.step:nth-child(1) { animation-delay: 0.2s; }
+.step:nth-child(2) { animation-delay: 0.3s; }
+.step:nth-child(3) { animation-delay: 0.4s; }
+.step:nth-child(4) { animation-delay: 0.5s; }
+.step:nth-child(5) { animation-delay: 0.6s; }
+
+.step-num-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.step-num {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(42,37,32,0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--serif);
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--warm-grey);
+  background: var(--paper);
+  flex-shrink: 0;
+  transition: border-color 0.3s, color 0.3s;
+}
+.step:hover .step-num {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+/* Rules step — number gets terracotta on hover */
+.step-rules:hover .step-num {
+  border-color: var(--terracotta);
+  color: var(--terracotta);
+}
+.step-connector {
+  flex: 1;
+  width: 1px;
+  background: rgba(42,37,32,0.1);
+  margin: 8px 0 0;
+  min-height: 24px;
+}
+.step:last-child .step-connector { display: none; }
+
+.step-body { padding-top: 6px; }
+
+.step-kicker {
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--warm-grey);
+  font-weight: 700;
+  margin-bottom: 5px;
+}
+.step-title {
+  font-family: var(--serif);
+  font-size: 27px;
+  font-weight: 600;
+  color: var(--espresso);
+  line-height: 1.15;
+  margin-bottom: 12px;
+}
+.step-desc {
+  font-size: 14px;
+  color: var(--mid-grey);
+  line-height: 1.75;
+  font-weight: 300;
+  margin-bottom: 18px;
+}
+.step-desc strong { color: var(--espresso); font-weight: 400; }
+.step-desc em { font-family: var(--serif); font-size: 15px; font-style: italic; color: var(--espresso); }
+
+/* ── PRICE BOX ───────────────────────────────── */
+.price-box {
+  background: var(--cream);
+  border: 1px solid rgba(42,37,32,0.12);
+  border-radius: 10px;
+  padding: 22px 24px;
+  margin-bottom: 16px;
+}
+.price-row {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 4px;
+}
+.price-main {
+  font-family: var(--serif);
+  font-size: 40px;
+  font-weight: 600;
+  color: var(--espresso);
+  line-height: 1;
+}
+.price-alts {
+  font-size: 14px;
+  color: var(--warm-grey);
+  font-weight: 300;
+}
+.price-meta {
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--warm-grey);
+  margin-bottom: 12px;
+}
+.price-note {
+  font-size: 13px;
+  color: var(--mid-grey);
+  padding-top: 12px;
+  border-top: 1px solid rgba(42,37,32,0.08);
+  font-weight: 300;
+  line-height: 1.65;
+}
+
+/* ── BUTTONS ─────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 20px;
+  border-radius: 6px;
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s;
+  border: none;
+  line-height: 1;
+}
+.btn:active { transform: scale(0.98); }
+
+.btn-primary {
+  background: var(--espresso);
+  color: var(--cream);
+}
+.btn-primary:hover { background: var(--mid-grey); }
+
+.btn-tg {
+  background: rgba(74,124,106,0.1);
+  color: #3a6a5a;
+  border: 1.5px solid rgba(74,124,106,0.3);
+}
+.btn-tg:hover { background: rgba(74,124,106,0.18); }
+
+.btn-agree {
+  background: var(--espresso);
+  color: var(--cream);
+  font-size: 12px;
+  padding: 13px 28px;
+  letter-spacing: 0.08em;
+}
+.btn-agree:hover { background: var(--mid-grey); }
+.btn-agree.agreed {
+  background: var(--olive);
+  pointer-events: none;
+}
+
+.btn-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* ── RULES — inline as step 5 ────────────────── */
+/* Each rule is a self-contained row with clear   */
+/* visual weight: left-border accent + title      */
+
+.rule-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 28px;
+}
+.rule-row {
+  display: grid;
+  grid-template-columns: 3px 1fr;
+  gap: 0 16px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--cream);
+  border: 1px solid rgba(42,37,32,0.08);
+}
+.rule-accent {
+  /* left colored bar */
+}
+.rule-accent-olive      { background: var(--olive); }
+.rule-accent-gold       { background: var(--gold); }
+.rule-accent-terracotta { background: var(--terracotta); }
+
+.rule-content {
+  padding: 16px 18px 16px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.rule-title {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--warm-grey);
+}
+.rule-body {
+  font-size: 13.5px;
+  color: var(--mid-grey);
+  font-weight: 300;
+  line-height: 1.65;
+}
+.rule-body strong { color: var(--espresso); font-weight: 400; }
+
+/* Cancellation row — slightly more prominent */
+.rule-row-cancel {
+  background: #fdf1ee;
+  border-color: rgba(192,82,58,0.15);
+}
+.rule-row-cancel .rule-title { color: var(--terracotta); }
+
+/* Agree area */
+.agree-area {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding-top: 4px;
+}
+.agree-note {
+  font-size: 12px;
+  color: var(--warm-grey);
+  font-weight: 300;
+  line-height: 1.55;
+  max-width: 300px;
+}
+.agreed-msg {
+  display: none;
+  font-family: var(--serif);
+  font-size: 17px;
+  font-style: italic;
+  color: var(--olive);
+}
+
+/* ── FOOTER ──────────────────────────────────── */
+.footer {
+  background: #1A1410;
+}
+.footer .inner {
+  padding-top: 40px;
+  padding-bottom: 36px;
+  border-top: 1px solid rgba(255,255,255,0.05);
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+.footer-human {
+  font-family: var(--serif);
+  font-size: 26px;
+  font-weight: 400;
+  font-style: italic;
+  color: var(--cream);
+  opacity: 0.9;
+}
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255,255,255,0.05);
+}
+.footer-quote {
+  font-family: var(--serif);
+  font-size: 15px;
+  font-style: italic;
+  color: var(--gold);
+  font-weight: 400;
+  line-height: 1.55;
+  opacity: 0.75;
+}
+.footer-meta {
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: rgba(107,98,88,0.55);
+  text-align: right;
+  line-height: 1.9;
+}
+
+/* ── ANIMATIONS ──────────────────────────────── */
+@keyframes fadeDown {
+  from { opacity: 0; transform: translateY(-8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── RESPONSIVE ──────────────────────────────── */
+@media (max-width: 520px) {
+  .inner { padding: 0 20px; }
+  .hero .inner { padding-top: 44px; padding-bottom: 40px; }
+  .steps       { padding: 40px 0 60px; }
+  .step        { grid-template-columns: 44px 1fr; gap: 0 14px; }
+  .footer .inner { gap: 20px; }
+  .footer-bottom { flex-direction: column; align-items: flex-start; }
+  .footer-meta   { text-align: left; }
+  .agree-area    { flex-direction: column; align-items: flex-start; }
+}
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div class="inner">
+    <div class="topbar-brand">Maria Azbel · <em>English</em></div>
+  </div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="inner">
+    <div class="hero-kicker">Первое занятие</div>
+    <h1>It's good to<br>meet <em>you.</em></h1>
+    <p class="hero-sub">Оплата, ссылки и правила — всё что нужно перед первым занятием, в одном месте.</p>
+  </div>
+</div>
+
+<!-- STEPS -->
+<div class="steps">
+  <div class="inner">
+
+    <!-- 1: ОПЛАТА -->
+    <div class="step">
+      <div class="step-num-col">
+        <div class="step-num">1</div>
+        <div class="step-connector"></div>
+      </div>
+      <div class="step-body">
+        <div class="step-kicker">Оплата</div>
+        <div class="step-title">Стоимость занятия</div>
+        <div class="price-box">
+          <div class="price-row">
+            <div class="price-main">€20</div>
+            <div class="price-alts">или USD 24 / ZL 85</div>
+          </div>
+          <div class="price-meta">60 минут · предоплата</div>
+          <div class="price-note">Можно оплачивать по одному занятию или сразу несколько. В форме оплаты будут указаны злотые — примерно 85 zł по текущему курсу.</div>
+        </div>
+        <div class="btn-row">
+          <a href="https://www.paypal.com/ncp/payment/26FPE3Y4A57TA/2G777219NM4799233" class="btn btn-primary" target="_blank">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            Оплатить через PayPal
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2: АНКЕТА -->
+    <div class="step">
+      <div class="step-num-col">
+        <div class="step-num">2</div>
+        <div class="step-connector"></div>
+      </div>
+      <div class="step-body">
+        <div class="step-kicker">За день до занятия</div>
+        <div class="step-title">Заполнить анкету</div>
+        <p class="step-desc">Прежде чем мы встретимся — пожалуйста, ответьте на несколько вопросов. Это поможет мне подготовиться.</p>
+        <div class="btn-row">
+          <a href="https://forms.gle/AL65cZ6SXQDCip4z9" class="btn btn-primary" target="_blank">Заполнить анкету →</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3: MEET -->
+    <div class="step">
+      <div class="step-num-col">
+        <div class="step-num">3</div>
+        <div class="step-connector"></div>
+      </div>
+      <div class="step-body">
+        <div class="step-kicker">За несколько минут до</div>
+        <div class="step-title">Войти в Google Meet</div>
+        <p class="step-desc">Перейдите по ссылке и нажмите <em>Join now</em> — я добавлю вас в сессию.</p>
+        <div class="btn-row">
+          <a href="https://meet.google.com/cie-mjte-aye" class="btn btn-primary" target="_blank">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 10l4.553-2.069A1 1 0 0121 8.845v6.31a1 1 0 01-1.447.894L15 14"/><rect x="3" y="6" width="12" height="12" rx="2"/></svg>
+            Google Meet
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4: TELEGRAM -->
+    <div class="step">
+      <div class="step-num-col">
+        <div class="step-num">4</div>
+        <div class="step-connector"></div>
+      </div>
+      <div class="step-body">
+        <div class="step-kicker">Вопросы</div>
+        <div class="step-title">Telegram</div>
+        <p class="step-desc">Вопросы о занятии, переносы, всё остальное — пишите сюда.</p>
+        <div class="btn-row">
+          <a href="https://t.me/the_azbel" class="btn btn-tg" target="_blank">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.248l-2.01 9.475c-.148.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12L7.48 14.697l-2.95-.924c-.64-.203-.654-.64.136-.948l11.532-4.448c.536-.194 1.004.131.364.871z"/></svg>
+            t.me/the_azbel
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5: ПРАВИЛА -->
+    <div class="step step-rules">
+      <div class="step-num-col">
+        <div class="step-num">5</div>
+      </div>
+      <div class="step-body">
+        <div class="step-kicker">Важно</div>
+        <div class="step-title">Правила отмены<br>и переносов</div>
+
+        <div class="rule-rows">
+          <div class="rule-row">
+            <div class="rule-accent rule-accent-olive"></div>
+            <div class="rule-content">
+              <div class="rule-title">Моя сторона</div>
+              <div class="rule-body">Провожу занятия вовремя, учитываю ваши цели и уровень. Об изменениях предупреждаю заранее.</div>
+            </div>
+          </div>
+          <div class="rule-row">
+            <div class="rule-accent rule-accent-gold"></div>
+            <div class="rule-content">
+              <div class="rule-title">Предупредите заранее</div>
+              <div class="rule-body">Если не можете прийти — пожалуйста, напишите как можно раньше. Это помогает передать время тому, кто ждёт переноса или занимается по гибкому графику.</div>
+            </div>
+          </div>
+          <div class="rule-row">
+            <div class="rule-accent rule-accent-gold"></div>
+            <div class="rule-content">
+              <div class="rule-title">Регулярность</div>
+              <div class="rule-body">Прошу не пропускать без причины. <strong>Регулярность — это и есть прогресс.</strong></div>
+            </div>
+          </div>
+          <div class="rule-row rule-row-cancel">
+            <div class="rule-accent rule-accent-terracotta"></div>
+            <div class="rule-content">
+              <div class="rule-title">Отмена менее чем за 24 часа</div>
+              <div class="rule-body"><strong>При отмене менее чем за 24 часа взимается стоимость занятия.</strong> Это необходимо, потому что я не успеваю предложить это время другому студенту или тем, кто занимается по гибкому графику.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="agree-area">
+          <button class="btn btn-agree" id="agreeBtn" onclick="handleAgree()">Всё понятно, принимаю</button>
+          <div class="agree-note">Нажимая кнопку, вы подтверждаете, что прочитали и принимаете правила.</div>
+          <div class="agreed-msg" id="agreedMsg">Отлично. До встречи.</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="inner">
+    <div class="footer-human">Рада, что вы здесь.</div>
+    <div class="footer-bottom">
+      <div class="footer-quote">Come for English.<br>Stay for thinking.</div>
+      <div class="footer-meta">Maria Azbel · English<br>Warszawa · 2026</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+function handleAgree() {
+  const btn = document.getElementById('agreeBtn');
+  const msg = document.getElementById('agreedMsg');
+  btn.classList.add('agreed');
+  btn.textContent = '✓ Принято';
+  msg.style.display = 'block';
+}
+</script>
+
+</body>
+</html>
